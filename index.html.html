@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 ROS — Camp Small Steps LGSF</title>
+<style>
+:root {
+  --purple:#7B2D8B;--purple-l:#F3E8F7;
+  --green:#1D9E75;--green-l:#E1F5EE;
+  --amber:#B8700F;--amber-l:#FEF3E2;
+  --blue:#1A6FC4;--blue-l:#E8F1FC;
+  --coral:#B83A22;--coral-l:#FAECE7;
+  --pine:#1F7A4D;--pine-l:#EDFAF2;
+  --berry:#8F3570;--berry-l:#FCF0F7;
+  --teal:#0D7E88;--teal-l:#E0F5F7;
+  --red:#C0392B;--red-l:#FDF0EF;
+  --gray:#5A5A5A;--gray-l:#F5F5F3;
+  --border:#E0DED8;--text:#1A1A1A;--muted:#6B6B6B;
+  --white:#FFF;--bg:#F4F3EF;
+  --RH:104px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:13px}
+.nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:50px}
+.brand{font-size:14px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;margin-right:4px}
+.brand span{color:var(--green);font-size:11px;font-weight:600;background:var(--green-l);padding:2px 8px;border-radius:20px;margin-left:6px}
+.vtabs{display:flex;gap:2px;background:var(--bg);border-radius:8px;padding:3px}
+.vtab{padding:5px 13px;border-radius:6px;border:none;background:none;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.vtab.on{background:var(--white);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.daytabs{display:flex;gap:4px;flex-wrap:wrap}
+.dtab{padding:4px 12px;border-radius:20px;border:1px solid var(--border);background:var(--white);font-size:11px;font-weight:600;color:var(--muted);cursor:pointer}
+.dtab.on{background:var(--text);color:var(--white);border-color:var(--text)}
+.nav-actions{display:flex;gap:6px;margin-left:auto;align-items:center}
+.add-btn{background:var(--text);color:var(--white);border:none;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.add-btn:hover{background:#333}
+.export-btn{background:var(--white);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer}
+.export-btn:hover{background:var(--bg)}
+.fbar{background:var(--white);border-bottom:1px solid var(--border);padding:7px 24px}
+.fbar-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flabel{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.pill{padding:3px 10px;border-radius:20px;border:1px solid var(--border);background:var(--white);font-size:11px;color:var(--muted);cursor:pointer;font-weight:500}
+.pill.ap{background:#EDE9FF;border-color:#9B87D1;color:#4B3080}
+.pill.au{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+.pill.al{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.pill.aP{background:var(--amber-l);border-color:var(--amber);color:var(--amber)}
+.pill.as{background:var(--coral-l);border-color:var(--coral);color:var(--coral)}
+.pill.am{background:var(--berry-l);border-color:var(--berry);color:var(--berry)}
+.pill.at{background:var(--teal-l);border-color:var(--teal);color:var(--teal)}
+.clrbtn{font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;padding:3px 7px;border-radius:5px}
+.main{max-width:1400px;margin:0 auto;padding:20px 24px 60px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:11px;color:var(--muted);align-items:center}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-sw{width:11px;height:11px;border-radius:2px;border-left:3px solid transparent;flex-shrink:0}
+.tl-wrap{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tl-head{display:flex;border-bottom:2px solid var(--border);background:var(--gray-l)}
+.th-time{width:68px;flex-shrink:0;padding:10px 0 10px 14px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;border-right:1px solid var(--border)}
+.th-col{flex:1;padding:10px 12px;font-size:11px;font-weight:700;color:var(--text);border-right:1px solid var(--border);min-width:0}
+.th-col:last-child{border-right:none}
+.th-sub{font-size:10px;font-weight:400;color:var(--muted);margin-top:1px}
+.tl-body{display:flex}
+.time-axis{width:68px;flex-shrink:0;border-right:1px solid var(--border)}
+.tc{height:var(--RH);padding:7px 8px 0 14px;font-size:11px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border);position:relative}
+.tc::after{content:'';position:absolute;right:0;top:calc(var(--RH)/2);width:6px;height:1px;background:var(--border)}
+.tc:last-child{border-bottom:none}
+.col-track{flex:1;position:relative;min-width:0;border-right:1px solid var(--border)}
+.col-track:last-child{border-right:none}
+.stripe{position:absolute;left:0;right:0}
+.hline{position:absolute;left:0;right:0;height:1px;z-index:1}
+.hline.major{background:var(--border)}
+.hline.minor{background:#EDECE8}
+.block{position:absolute;border-radius:6px;border-left:3px solid transparent;z-index:10;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .12s;cursor:pointer}
+.block:hover{box-shadow:0 3px 14px rgba(0,0,0,.2);z-index:50}
+.bi{padding:5px 7px;flex:1;overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:1px}
+.block.css{background:var(--purple-l);border-left-color:var(--purple)}
+.block.lgsf{background:var(--green-l);border-left-color:var(--green)}
+.block.prod{background:var(--amber-l);border-left-color:var(--amber)}
+.block.social{background:var(--teal-l);border-left-color:var(--teal)}
+.block.key{border-left-width:4px}
+.b-t{font-size:9px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.b-n{font-size:11px;font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;flex-shrink:0}
+.block.css  .b-n{color:var(--purple)}
+.block.lgsf .b-n{color:var(--green)}
+.block.prod .b-n{color:var(--amber)}
+.block.social .b-n{color:var(--teal)}
+.b-d{font-size:10px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.b-l{font-size:10px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.b-l::before{content:"📍 ";font-size:9px}
+.bgs{display:flex;gap:2px;flex-wrap:wrap;flex-shrink:0}
+.block.short .bi{flex-direction:row;align-items:center;gap:5px;padding:3px 6px}
+.block.short .b-t{flex-shrink:0}
+.block.short .b-n{-webkit-line-clamp:1;white-space:nowrap;font-size:10px;flex:1;min-width:0}
+.block.short .b-d,.block.short .b-l,.block.short .bgs{display:none}
+.badge{font-size:9px;padding:1px 5px;border-radius:10px;font-weight:700}
+.b-prompt{background:#EDE9FF;color:#4B3080}
+.b-ucb{background:var(--blue-l);color:var(--blue)}
+.b-lgsf{background:var(--green-l);color:var(--green)}
+.b-prod{background:var(--amber-l);color:var(--amber)}
+.b-syneos{background:var(--coral-l);color:var(--coral)}
+.b-social{background:var(--teal-l);color:var(--teal)}
+.b-all{background:var(--gray-l);color:var(--gray)}
+.tip{position:fixed;background:#1a1a1a;color:#fff;border-radius:9px;padding:11px 14px;max-width:320px;font-size:11px;line-height:1.5;z-index:9999;pointer-events:none;opacity:0;transition:opacity .1s;box-shadow:0 4px 20px rgba(0,0,0,.3);display:none}
+.tip.show{opacity:1;display:block}
+.tip-time{font-size:10px;color:#999;margin-bottom:2px}
+.tip-title{font-weight:700;font-size:13px;margin-bottom:4px}
+.tip-note{color:#ccc;margin-bottom:3px}
+.tip-loc{color:#aaa;margin-bottom:5px}
+.tip-loc::before{content:"📍 "}
+.tip-staff{color:#bbb;font-size:10px;line-height:1.6;border-top:1px solid rgba(255,255,255,.12);padding-top:5px;margin-top:3px}
+.tip-hint{font-size:9px;color:#666;margin-top:5px;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:500;display:none;align-items:center;justify-content:center}
+.overlay.vis{display:flex}
+.ep{background:var(--white);border-radius:12px;width:92%;max-width:540px;max-height:90vh;overflow-y:auto}
+.ep-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--border)}
+.ep-title{font-size:16px;font-weight:700}
+.ep-close{background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer}
+.ep-body{padding:18px 22px}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:7px;font-size:13px;color:var(--text);background:var(--white);font-family:inherit}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--blue)}
+.form-row textarea{resize:vertical;min-height:60px}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-hint{font-size:10px;color:var(--muted);margin-top:3px}
+.ep-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 20px;border-top:1px solid var(--border);gap:10px}
+.btn-save{background:var(--text);color:var(--white);border:none;border-radius:8px;padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer}
+.btn-cancel{background:none;border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:13px;color:var(--muted);cursor:pointer}
+.btn-delete{background:none;border:1px solid #F5C6C0;border-radius:8px;padding:8px 16px;font-size:13px;color:var(--red);cursor:pointer}
+.role-checks{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.role-check{display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;border-radius:8px;padding:10px 20px;font-size:12px;font-weight:600;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* ── QUESTIONS TAB ── */
+.q-wrap{max-width:900px;margin:0 auto;padding:24px 24px 60px}
+.q-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;position:sticky;top:50px;z-index:100;background:var(--bg);padding:10px 0 8px}
+.qptab{padding:6px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .14s}
+.qptab.on{background:var(--purple);border-color:var(--purple);color:var(--white)}
+.qptab.ucb.on{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.qptab.lgsf.on{background:var(--green);border-color:var(--green);color:var(--white)}
+.qptab.caregiver.on{background:var(--amber);border-color:var(--amber);color:var(--white)}
+.qptab.sibling.on{background:var(--berry);border-color:var(--berry);color:var(--white)}
+.person-card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.pc-head{padding:18px 22px 14px;border-bottom:1px solid var(--border)}
+.pc-name{font-size:18px;font-weight:700}
+.pc-role{font-size:12px;color:var(--muted);margin-top:2px}
+.pc-meta{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.pc-chip{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+.chip-ucb{background:var(--blue-l);color:var(--blue)}
+.chip-lgsf{background:var(--green-l);color:var(--green)}
+.chip-caregiver{background:var(--amber-l);color:var(--amber)}
+.chip-sibling{background:var(--berry-l);color:var(--berry)}
+.chip-time{background:var(--purple-l);color:var(--purple)}
+.chip-phone{background:var(--gray-l);color:var(--gray)}
+.pc-profile{padding:12px 22px;background:#FDFCFB;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.6}
+.qset{border-bottom:1px solid var(--border)}
+.qset:last-child{border-bottom:none}
+.qset-head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;cursor:pointer;user-select:none;gap:10px}
+.qset-head:hover{background:var(--bg)}
+.qset-title{font-size:13px;font-weight:700}
+.qset-theme{font-size:11px;color:var(--muted);margin-top:1px}
+.qset-chevron{font-size:16px;color:var(--muted);transition:transform .18s}
+.qset.open .qset-chevron{transform:rotate(180deg)}
+.qset.open .qset-head{border-bottom:1px solid var(--border)}
+.qset-body{display:none;padding:4px 22px 16px}
+.qset.open .qset-body{display:block}
+.q-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.q-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:7px;background:var(--bg);border:1px solid var(--border)}
+.q-num{font-size:10px;font-weight:700;color:var(--muted);min-width:18px;margin-top:1px;flex-shrink:0}
+.q-text{font-size:13px;color:var(--text);line-height:1.5;flex:1}
+.q-done{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;flex-shrink:0;margin-top:2px;appearance:none;-webkit-appearance:none}
+.q-done:checked{background:var(--green);border-color:var(--green)}
+.q-done:checked ~ .q-text{text-decoration:line-through;color:var(--muted)}
+.q-item:has(.q-done:checked){opacity:.55}
+.q-note{font-size:11px;color:var(--muted);background:var(--amber-l);border:1px solid #F0D060;border-radius:6px;padding:8px 12px;margin-top:8px;line-height:1.5}
+.q-note::before{content:"💡 "}
+
+/* ── POC TAB ── */
+.poc-wrap{max-width:1000px;margin:0 auto;padding:24px 24px 60px}
+.poc-search-bar{margin-bottom:20px;position:sticky;top:50px;z-index:100;background:var(--bg);padding:8px 0}
+.poc-search{width:100%;padding:9px 14px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--white);font-family:inherit}
+.poc-search:focus{outline:none;border-color:var(--blue)}
+.poc-group{margin-bottom:24px}
+.poc-group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.poc-group-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.poc-group-rule{flex:1;height:1px;background:var(--border)}
+.poc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.poc-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.poc-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.poc-card-name{font-size:14px;font-weight:700}
+.poc-card-title{font-size:11px;color:var(--muted);line-height:1.4}
+.poc-card-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.poc-chip{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600}
+.poc-phone{display:flex;align-items:center;gap:7px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.poc-phone a{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
+.poc-phone a:hover{text-decoration:underline}
+.poc-phone-none{font-size:12px;color:var(--muted);font-style:italic}
+.poc-role-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.no-poc-results{padding:40px;text-align:center;color:var(--muted);font-size:13px}
+
+/* ── CONTENT PRODUCTION TAB ── */
+.cp-wrap{max-width:960px;margin:0 auto;padding:24px 24px 60px}
+.cp-header{background:var(--green-l);border:1px solid var(--green);border-radius:10px;padding:18px 22px;margin-bottom:24px}
+.cp-header h1{font-size:18px;font-weight:700;color:var(--green);margin-bottom:4px}
+.cp-header p{font-size:12px;color:var(--muted);line-height:1.6}
+.cp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;position:sticky;top:50px;z-index:100;background:var(--bg);padding:10px 0 8px}
+.cp-tab{padding:6px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.cp-tab.on{background:var(--green);border-color:var(--green);color:var(--white)}
+.cp-section{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.cp-sec-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;cursor:pointer;user-select:none;gap:10px}
+.cp-sec-head:hover{background:var(--bg)}
+.cp-sec-title{font-size:13px;font-weight:700}
+.cp-sec-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.cp-sec-chevron{font-size:16px;color:var(--muted);transition:transform .18s}
+.cp-section.open .cp-sec-chevron{transform:rotate(180deg)}
+.cp-section.open .cp-sec-head{border-bottom:1px solid var(--border)}
+.cp-sec-body{display:none;padding:14px 20px 18px}
+.cp-section.open .cp-sec-body{display:block}
+.cp-callout{background:var(--green-l);border:1px solid var(--green);border-radius:7px;padding:10px 14px;font-size:12px;color:var(--pine);margin-bottom:10px;line-height:1.5}
+.cp-q-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.cp-q-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:7px;background:var(--bg);border:1px solid var(--border)}
+.cp-q-num{font-size:10px;font-weight:700;color:var(--muted);min-width:18px;margin-top:1px;flex-shrink:0}
+.cp-q-text{font-size:13px;color:var(--text);line-height:1.5;flex:1}
+.cp-q-done{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;flex-shrink:0;margin-top:2px;appearance:none;-webkit-appearance:none}
+.cp-q-done:checked{background:var(--green);border-color:var(--green)}
+.cp-q-done:checked ~ .cp-q-text{text-decoration:line-through;color:var(--muted)}
+.cp-q-item:has(.cp-q-done:checked){opacity:.5}
+.cp-shot-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cp-shot{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:7px;background:var(--bg);border:1px solid var(--border)}
+.cp-shot-done{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;flex-shrink:0;margin-top:2px;appearance:none;-webkit-appearance:none}
+.cp-shot-done:checked{background:var(--amber);border-color:var(--amber)}
+.cp-shot:has(.cp-shot-done:checked){opacity:.5}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.cp-card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.cp-card-title{font-size:12px;font-weight:700;margin-bottom:5px}
+.cp-card-body{font-size:11px;color:var(--muted);line-height:1.5}
+.cp-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px}
+.cp-badge.vert{background:var(--green-l);color:var(--green)}
+.cp-badge.horiz{background:var(--blue-l);color:var(--blue)}
+.subsec-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+
+/* PW GATE */
+#pw-gate{position:fixed;inset:0;background:#F4F3EF;z-index:99999;display:flex;align-items:center;justify-content:center}
+.pw-box{background:#fff;border:1px solid #E0DED8;border-radius:12px;padding:36px 32px;max-width:360px;width:90%;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.pw-logo{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#1A1A1A;margin-bottom:4px}
+.pw-event{font-size:12px;font-weight:600;color:var(--green);background:var(--green-l);padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.pw-sub{font-size:12px;color:#6B6B6B;margin-bottom:22px;line-height:1.5}
+.pw-input{width:100%;padding:10px 14px;border:1px solid #E0DED8;border-radius:8px;font-size:14px;color:#1A1A1A;font-family:inherit;text-align:center;letter-spacing:.05em;margin-bottom:10px}
+.pw-input:focus{outline:none;border-color:#1A6FC4}
+.pw-btn{width:100%;padding:10px;background:#1A1A1A;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.pw-btn:hover{background:#333}
+.pw-error{font-size:11px;color:#C0392B;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+
+<!-- Password Gate -->
+<div id="pw-gate">
+  <div class="pw-box">
+    <div class="pw-logo">2026 ROS</div>
+    <div class="pw-event">Camp Small Steps · LGSF</div>
+    <div class="pw-sub">LGS Foundation 10th Annual Conference<br>July 10–11, 2026 · Caribe Royale Orlando<br><br>Enter the password to continue</div>
+    <input class="pw-input" id="pw-input" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')checkPW()">
+    <button class="pw-btn" onclick="checkPW()">Enter</button>
+    <div class="pw-error" id="pw-error">Incorrect password. Try again.</div>
+  </div>
+</div>
+<script>
+(function(){
+  const PW='weekendclarity2026',LS='ros_lgsf_auth';
+  if(localStorage.getItem(LS)===PW) document.getElementById('pw-gate').style.display='none';
+  window.checkPW=function(){
+    const v=document.getElementById('pw-input').value;
+    if(v===PW){localStorage.setItem(LS,PW);document.getElementById('pw-gate').style.display='none';}
+    else{
+      const e=document.getElementById('pw-error');
+      e.style.display='block';
+      document.getElementById('pw-input').value='';
+      document.getElementById('pw-input').focus();
+      setTimeout(()=>e.style.display='none',3000);
+    }
+  };
+})();
+</script>
+
+<div class="nav">
+  <div class="nav-inner">
+    <span class="brand">2026 ROS <span>LGSF</span></span>
+    <div class="vtabs">
+      <button class="vtab on" id="vt-sched"  onclick="setView('schedule')">📅 Schedule</button>
+      <button class="vtab"    id="vt-q"      onclick="setView('questions')">🎙 Interview Questions</button>
+      <button class="vtab"    id="vt-cp"     onclick="setView('content')">🎬 Content Production</button>
+      <button class="vtab"    id="vt-poc"    onclick="setView('poc')">📋 Points of Contact</button>
+    </div>
+    <div class="daytabs" id="daytabs" style="display:flex"></div>
+    <div class="nav-actions">
+      <button class="add-btn"    onclick="openEditor(-1)">+ Add event</button>
+      <button class="export-btn" onclick="exportHTML()">⬇ Export HTML</button>
+    </div>
+  </div>
+</div>
+
+<div class="fbar" id="fbar">
+  <div class="fbar-inner">
+    <span class="flabel">Filter team</span>
+    <div id="pills"></div>
+    <button class="clrbtn" id="clrbtn" style="display:none" onclick="clearF()">✕ Clear</button>
+  </div>
+</div>
+
+<main class="main" id="main"></main>
+
+<div id="q-panel"  style="display:none"><div class="q-wrap"><div class="q-nav" id="q-nav"></div><div id="q-content"></div></div></div>
+<div id="cp-panel" style="display:none"><div class="cp-wrap" id="cp-content"></div></div>
+<div id="poc-panel" style="display:none"><div class="poc-wrap" id="poc-content"></div></div>
+
+<!-- Tooltip -->
+<div class="tip" id="tip">
+  <div class="tip-time"  id="tt-time"></div>
+  <div class="tip-title" id="tt-title"></div>
+  <div class="tip-note"  id="tt-note"></div>
+  <div class="tip-loc"   id="tt-loc"></div>
+  <div class="tip-staff" id="tt-staff"></div>
+  <div class="tip-hint">Click to edit</div>
+</div>
+
+<!-- Add/Edit panel -->
+<div class="overlay" id="ep-overlay" onclick="handleOverlayClick(event)">
+  <div class="ep" onclick="event.stopPropagation()">
+    <div class="ep-head">
+      <span class="ep-title" id="ep-title">Add event</span>
+      <button class="ep-close" onclick="closeEditor()">✕</button>
+    </div>
+    <div class="ep-body">
+      <div class="form-row"><label>Event title *</label><input type="text" id="f-title" placeholder="e.g. UCB Leadership interview"></div>
+      <div class="form-two">
+        <div class="form-row"><label>Day *</label>
+          <select id="f-day">
+            <option>Thu Jul 9</option>
+            <option>Fri Jul 10</option>
+            <option selected>Sat Jul 11</option>
+          </select>
+        </div>
+        <div class="form-row"><label>Block colour</label>
+          <select id="f-class">
+            <option value="css">Purple — CSS</option>
+            <option value="lgsf">Green — LGSF</option>
+            <option value="prod">Amber — Production</option>
+            <option value="social">Teal — Social/Off-site</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-two">
+        <div class="form-row"><label>Start time *</label><input type="time" id="f-ts" value="09:00"><div class="form-hint">24-hr</div></div>
+        <div class="form-row"><label>End time *</label><input type="time" id="f-te" value="10:00"><div class="form-hint">Same = point in time</div></div>
+      </div>
+      <div class="form-row"><label>Location</label><input type="text" id="f-loc" placeholder="e.g. Caribbean 1-3 · Caribe Royale Orlando"></div>
+      <div class="form-row"><label>Notes</label><textarea id="f-note" placeholder="Any supporting details..."></textarea></div>
+      <div class="form-row"><label>Staff</label><textarea id="f-staff" placeholder="Names..." style="min-height:44px"></textarea></div>
+      <div class="form-row"><label>Teams involved</label><div class="role-checks" id="role-checks"></div></div>
+      <div class="form-row"><label>Key milestone?</label><select id="f-key"><option value="false">No</option><option value="true">Yes</option></select></div>
+    </div>
+    <div class="ep-foot">
+      <div style="display:flex;gap:8px">
+        <button class="btn-save" onclick="saveEntry()">Save</button>
+        <button class="btn-cancel" onclick="closeEditor()">Cancel</button>
+      </div>
+      <button class="btn-delete" id="ep-delete" onclick="deleteEntry()" style="display:none">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RH=104,DAY_START=8,DAY_END=22,HOURS=DAY_END-DAY_START,SHORT_PX=38;
+
+const RM={
+  prompt:  {label:"/prompt",   b:"b-prompt", p:"ap"},
+  ucb:     {label:"UCB",       b:"b-ucb",    p:"au"},
+  lgsf:    {label:"LGSF",      b:"b-lgsf",   p:"al"},
+  prod:    {label:"Production",b:"b-prod",   p:"aP"},
+  syneos:  {label:"Syneos",    b:"b-syneos", p:"as"},
+  social:  {label:"Social",    b:"b-social", p:"at"},
+  all:     {label:"All staff", b:"b-all",    p:""},
+};
+
+// ── SCHEDULE ENTRIES ──────────────────────────────────────────
+let ENTRIES = [
+  // ── THU JUL 9 — Load-in ──
+  {day:"Thu Jul 9",ts:480,te:1260,title:"Load-in & Install",note:"Caribbean 1-3 and Caribbean 4-5",loc:"Caribe Royale Orlando · 8101 World Center Dr, Orlando FL",staff:{prod:"Blackhouse team"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Thu Jul 9",ts:540,te:780,title:"LGSF Conference registration opens",note:"",loc:"Caribe Royale Orlando",staff:{},roles:["lgsf"],blockClass:"lgsf",key:false},
+
+  // ── FRI JUL 10 — Event day ──
+  {day:"Fri Jul 10",ts:480,te:900,title:"Production setup & final prep",note:"Activity stations, décor, A/V",loc:"Caribbean 1-3 & Caribbean 4-5",staff:{prod:"Blackhouse team"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Fri Jul 10",ts:780,te:810,title:"Sound check",note:"",loc:"Caribbean 1-3",staff:{prod:"Blackhouse A/V, Jon Cabrera (Musician)"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Fri Jul 10",ts:780,te:780,title:"Mary Wagner (Creative Director) + /prompt team arrive",note:"",loc:"Caribbean 1-3 & 4-5",staff:{prompt:"Mary Wagner, Justine Sanborn, Erin Robinson"},roles:["prompt"],blockClass:"css",key:true},
+  {day:"Fri Jul 10",ts:780,te:810,title:"CSS B-roll capture — pre-event setup",note:"",loc:"Caribbean 1-3 & 4-5",staff:{prompt:"Erin Robinson, Justine Sanborn"},roles:["prompt"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:840,te:870,title:"Dilnaz Hassan interview",note:"Focus: CSS, CDKL5, UCB epilepsy legacy",loc:"Caribbean 1-3",staff:{prompt:"Justine Sanborn, Erin Robinson",ucb:"Dilnaz Hassan, Becky Malone"},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:870,te:900,title:"Laurie Bailey interview",note:"Focus: CSS, CDKL5, sibling experience, UCB epilepsy legacy",loc:"Caribbean 1-3",staff:{prompt:"Justine Sanborn, Erin Robinson",ucb:"Laurie Bailey"},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:900,te:960,title:"UCB volunteers arrive — pick up & change t-shirts",note:"UCB volunteers + brand ambassadors",loc:"Caribbean 4-5 pre-function",staff:{ucb:"Melinda Mason, Pam Eads, Laurie Bailey, Becky Malone + UCB volunteers"},roles:["ucb"],blockClass:"css",key:true},
+  {day:"Fri Jul 10",ts:900,te:960,title:"Caregiver content capture hold (TBC)",note:"Pass the S'mores, Welcome to Camp, Coloring Book",loc:"Caribbean 1-3",staff:{prompt:"Erin Robinson, Justine Sanborn",ucb:"Helen Tarleton"},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:900,te:960,title:"Melinda Mason interview",note:"Focus: CSS, CDKL5, UCB epilepsy legacy",loc:"Caribbean 1-3",staff:{prompt:"Justine Sanborn, Erin Robinson",ucb:"Melinda Mason, Becky Malone"},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:930,te:990,title:"⚑ ALL-STAFF BRIEFING — mandatory",note:"Security, health & safety, station walkthrough. All onsite team members required.",loc:"Caribbean 1-3",staff:{prompt:"Mary Wagner, Erin Robinson",ucb:"Becky Malone, Laurie Bailey",lgsf:"Kathy Leavens",prod:"Blackhouse team"},roles:["prompt","ucb","lgsf","prod"],blockClass:"css",key:true},
+  {day:"Fri Jul 10",ts:990,te:1005,title:"Musician begins background music",note:"Caribbean 1-3 primary; piped to Caribbean 4-5",loc:"Caribbean 1-3",staff:{prod:"Jon Cabrera"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Fri Jul 10",ts:1005,te:1006,title:"🚪 DOORS OPEN — families enter",note:"LGS families, caregivers, and siblings",loc:"Caribbean 1-3 & Caribbean 4-5",staff:{prompt:"Mary Wagner, Erin Robinson, Justine Sanborn",ucb:"All UCB Volunteers",prod:"Kevin Riddagh (Camp Director), Jon Cabrera (Musician)"},roles:["prompt","ucb","lgsf","prod"],blockClass:"css",key:true},
+  {day:"Fri Jul 10",ts:1005,te:1020,title:"B-roll capture — doors open",note:"Families entering, greeters, check-in energy",loc:"Caribbean 1-3 & Caribbean 4-5",staff:{prompt:"Erin Robinson, Justine Sanborn"},roles:["prompt"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:1005,te:1110,title:"Camp dinner",note:"LGSF coordinates with hotel",loc:"Caribbean 4-5",staff:{lgsf:"Kathy Leavens, Karen Utley"},roles:["lgsf","ucb"],blockClass:"lgsf",key:false},
+  {day:"Fri Jul 10",ts:1005,te:1170,title:"Nature sounds — dining area",note:"",loc:"Caribbean 4-5",staff:{},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Fri Jul 10",ts:1020,te:1050,title:"Laurie Bailey interview (second session)",note:"Focus: sibling experience and caregiver support",loc:"Caribbean 1-3",staff:{prompt:"Justine Sanborn, Erin Robinson",ucb:"Laurie Bailey"},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:1020,te:1110,title:"Staggered staff dinner breaks",note:"Non-registered LGSF conference staff only",loc:"Designated staff dining area",staff:{},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:1020,te:1140,title:"Storytelling & trend content capture",note:"Pass the S'mores · Welcome to Camp · Coloring Book · Sing-Along",loc:"Caribbean 1-3 & Caribbean 4-5",staff:{prompt:"Erin Robinson, Justine Sanborn"},roles:["prompt","ucb"],blockClass:"css",key:false},
+  {day:"Fri Jul 10",ts:1050,te:1065,title:"Musician break — sing-along prep",note:"",loc:"BOH",staff:{prod:"Jon Cabrera"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Fri Jul 10",ts:1080,te:1140,title:"🎵 SING-ALONG — Camp Small Steps",note:"Kevin Riddagh leads · Jon Cabrera performs",loc:"Caribbean 1-3",staff:{prod:"Kevin Riddagh (Camp Director), Jon Cabrera (Musician)"},roles:["all"],blockClass:"css",key:true},
+  {day:"Fri Jul 10",ts:1140,te:1141,title:"Live music concludes — Jon departs",note:"",loc:"Caribbean 1-3",staff:{prod:"Jon Cabrera"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Fri Jul 10",ts:1170,te:1171,title:"⬛ EVENT ENDS",note:"",loc:"Caribbean 1-3 & Caribbean 4-5",staff:{},roles:["all"],blockClass:"css",key:true},
+
+  // ── SAT JUL 12 — Strike ──
+  {day:"Sat Jul 11",ts:480,te:720,title:"Strike — Caribbean 1-3",note:"",loc:"Caribe Royale Orlando",staff:{prod:"Blackhouse team"},roles:["prod"],blockClass:"prod",key:false},
+  {day:"Sat Jul 11",ts:480,te:720,title:"Strike — Caribbean 4-5",note:"",loc:"Caribe Royale Orlando",staff:{prod:"Blackhouse team"},roles:["prod"],blockClass:"prod",key:false},
+].map((e,i)=>({...e,_id:i}));
+
+let nextId = ENTRIES.length;
+
+// ── STATE ──────────────────────────────────────────────────────
+const DAYS=["Thu Jul 9","Fri Jul 10","Sat Jul 11"];
+let currentView='schedule', currentDay='Fri Jul 10', activeRoles=new Set(), editingId=-1;
+const ALL_ROLES=['prompt','ucb','lgsf','prod','syneos','social','all'];
+
+// ── HELPERS ────────────────────────────────────────────────────
+const toTop=ts=>((ts/60)-DAY_START)*RH;
+const toHt=(ts,te)=>Math.max(((te-ts)/60)*RH,20);
+const timeMins=hhmm=>{const[h,m]=hhmm.split(':').map(Number);return h*60+m;};
+const minsToHHMM=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function fmtMins(m){const h=Math.floor(m/60),mn=m%60,h12=h>12?h-12:h;return h12+(mn?':'+String(mn).padStart(2,'0'):'')+' '+(h>=12?'PM':'AM');}
+const timeLabel=(ts,te)=>fmtMins(ts)+(te-ts>1?' – '+fmtMins(te):'');
+const hrLabel=h=>{const h12=h>12?h-12:h;return h12+':00 '+(h>=12?'PM':'AM');};
+function badgesHtml(roles){return '<div class="bgs">'+roles.map(r=>{const m=RM[r]||{label:r,b:'b-all'};return`<span class="badge ${m.b}">${m.label}</span>`;}).join('')+'</div>';}
+function staffText(staff){if(!staff||!Object.keys(staff).length)return '';return Object.entries(staff).map(([r,n])=>{const m=RM[r]||{label:r,b:'b-all'};return`<span class="badge ${m.b}">${m.label}</span> ${n}`;}).join('  ');}
+function entryVisible(e){if(activeRoles.size===0)return true;return e.roles.some(r=>activeRoles.has(r));}
+function layoutEntries(entries){
+  const sorted=[...entries].sort((a,b)=>a.ts-b.ts||b.te-a.te);
+  const cols=[];
+  const withCol=sorted.map(e=>{let c=cols.findIndex(end=>end<=e.ts);if(c<0){c=cols.length;cols.push(0);}cols[c]=e.te;return{...e,_col:c};});
+  return withCol.map(e=>{const ov=withCol.filter(o=>o._col!==e._col&&o.ts<e.te&&o.te>e.ts);const mx=ov.length>0?Math.max(e._col,...ov.map(o=>o._col))+1:e._col+1;return{...e,_totalCols:Math.max(mx,cols.length)};});
+}
+
+// ── RENDER SCHEDULE ────────────────────────────────────────────
+function render(){
+  const allDay=ENTRIES.filter(e=>e.day===currentDay);
+  const laid=layoutEntries(allDay);
+  const gridH=HOURS*RH;
+  const legends=[
+    {cls:'css',   label:'Camp Small Steps',    bg:'var(--purple-l)',bc:'var(--purple)'},
+    {cls:'lgsf',  label:'LGSF',                bg:'var(--green-l)', bc:'var(--green)'},
+    {cls:'prod',  label:'Production',           bg:'var(--amber-l)', bc:'var(--amber)'},
+    {cls:'social',label:'Social / Off-site',    bg:'var(--teal-l)',  bc:'var(--teal)'},
+  ];
+  let html=`<div class="legend">`+legends.map(l=>`<span class="leg-item"><span class="leg-sw" style="background:${l.bg};border-left-color:${l.bc}"></span>${l.label}</span>`).join('')+`</div>`;
+  html+=`<div class="tl-wrap"><div class="tl-head"><div class="th-time">Time ET</div><div class="th-col">Camp Small Steps · LGSF<div class="th-sub">Caribe Royale Orlando · 8101 World Center Dr, Orlando FL 32821</div></div></div>`;
+  html+=`<div class="tl-body"><div class="time-axis">`;
+  for(let h=DAY_START;h<DAY_END;h++) html+=`<div class="tc">${hrLabel(h)}</div>`;
+  html+=`</div><div class="col-track" style="height:${gridH}px">`;
+  for(let h=DAY_START;h<DAY_END;h++){
+    const alt=(h-DAY_START)%2===1;
+    html+=`<div class="stripe" style="top:${(h-DAY_START)*RH}px;height:${RH}px;${alt?'background:#FAFAF8':''}"></div>`;
+  }
+  for(let h=DAY_START;h<=DAY_END;h++){
+    html+=`<div class="hline major" style="top:${(h-DAY_START)*RH}px"></div>`;
+    if(h<DAY_END) html+=`<div class="hline minor" style="top:${(h-DAY_START)*RH+RH/2}px"></div>`;
+  }
+  laid.forEach(e=>{
+    const dim=activeRoles.size>0&&!entryVisible(e)?'opacity:.14;pointer-events:none;':'';
+    const top=toTop(e.ts),ht=toHt(e.ts,e.te);
+    const isShort=ht<SHORT_PX;
+    const GAP=3,tc=e._totalCols||1,c=e._col||0;
+    const leftPct=c*(100/tc),widthPct=100/tc;
+    const rightPad=(tc-c-1>0)?GAP:0;
+    const tl=timeLabel(e.ts,e.te);
+    const staffStr=staffText(e.staff||{});
+    const da=[`data-id="${e._id}"`,`data-ttime="${tl}"`,`data-ttitle="${(e.title||'').replace(/"/g,'&quot;')}"`,`data-tnote="${(e.note||'').replace(/"/g,'&quot;')}"`,`data-tloc="${(e.loc||'').replace(/"/g,'&quot;')}"`,`data-tstaff="${staffStr.replace(/"/g,'&quot;')}"`].join(' ');
+    html+=`<div class="block ${e.blockClass}${e.key?' key':''}${isShort?' short':''}"
+      style="top:${top}px;height:${ht}px;left:calc(${leftPct}% + ${GAP}px);width:calc(${widthPct}% - ${GAP+rightPad}px);${dim}"
+      ${da} onmouseenter="showTip(event,this)" onmouseleave="hideTip()" onclick="openEditor(${e._id})">
+      <div class="bi">
+        <div class="b-t">${tl}</div>
+        <div class="b-n">${e.title}</div>
+        ${!isShort&&e.note?`<div class="b-d">${e.note}</div>`:''}
+        ${!isShort&&e.loc?`<div class="b-l">${e.loc}</div>`:''}
+        ${!isShort?badgesHtml(e.roles):''}
+      </div></div>`;
+  });
+  html+=`</div></div></div>`;
+  document.getElementById('main').innerHTML=html;
+}
+
+// ── TOOLTIP ────────────────────────────────────────────────────
+const tip=document.getElementById('tip');let tipOn=false;
+function showTip(ev,el){
+  ['time','title','note','loc','staff'].forEach(k=>{const d=document.getElementById('tt-'+k);d.textContent=el.dataset['t'+k]||'';d.style.display=d.textContent?'':'none';});
+  document.getElementById('tt-title').textContent=el.dataset.ttitle||'';
+  moveTip(ev);tip.classList.add('show');tipOn=true;
+}
+function moveTip(ev){if(!tipOn)return;const vw=window.innerWidth,vh=window.innerHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+330>vw-10)x=ev.clientX-340;if(y+220>vh-10)y=ev.clientY-220;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.classList.remove('show');tipOn=false;}
+document.addEventListener('mousemove',moveTip);
+
+// ── ADD / EDIT ──────────────────────────────────────────────────
+function openEditor(id){
+  hideTip();editingId=id;const isNew=id===-1;
+  document.getElementById('ep-title').textContent=isNew?'Add event':'Edit event';
+  document.getElementById('ep-delete').style.display=isNew?'none':'block';
+  const rc=document.getElementById('role-checks');
+  rc.innerHTML=ALL_ROLES.map(r=>{const m=RM[r]||{label:r};return`<label class="role-check"><input type="checkbox" value="${r}" id="rc-${r}"> ${m.label}</label>`;}).join('');
+  if(isNew){
+    document.getElementById('f-title').value='';
+    document.getElementById('f-day').value=currentDay;
+    document.getElementById('f-ts').value='09:00';
+    document.getElementById('f-te').value='10:00';
+    document.getElementById('f-loc').value='';
+    document.getElementById('f-note').value='';
+    document.getElementById('f-staff').value='';
+    document.getElementById('f-class').value='css';
+    document.getElementById('f-key').value='false';
+    ALL_ROLES.forEach(r=>{const el=document.getElementById('rc-'+r);if(el)el.checked=false;});
+  } else {
+    const e=ENTRIES.find(x=>x._id===id);if(!e)return;
+    document.getElementById('f-title').value=e.title||'';
+    document.getElementById('f-day').value=e.day;
+    document.getElementById('f-ts').value=minsToHHMM(e.ts);
+    document.getElementById('f-te').value=minsToHHMM(e.te<=e.ts+1?e.ts:e.te);
+    document.getElementById('f-loc').value=e.loc||'';
+    document.getElementById('f-note').value=e.note||'';
+    document.getElementById('f-staff').value=e.staff?Object.values(e.staff).join(', '):'';
+    document.getElementById('f-class').value=e.blockClass||'css';
+    document.getElementById('f-key').value=e.key?'true':'false';
+    (e.roles||[]).forEach(r=>{const el=document.getElementById('rc-'+r);if(el)el.checked=true;});
+  }
+  document.getElementById('ep-overlay').classList.add('vis');
+}
+function closeEditor(){document.getElementById('ep-overlay').classList.remove('vis');editingId=-1;}
+function handleOverlayClick(ev){if(ev.target===document.getElementById('ep-overlay'))closeEditor();}
+function saveEntry(){
+  const title=document.getElementById('f-title').value.trim();
+  if(!title){showToast('Please enter a title');return;}
+  const ts=timeMins(document.getElementById('f-ts').value);
+  let te=timeMins(document.getElementById('f-te').value);
+  if(te<=ts)te=ts+1;
+  const roles=ALL_ROLES.filter(r=>{const el=document.getElementById('rc-'+r);return el&&el.checked;});
+  const staffVal=document.getElementById('f-staff').value.trim();
+  const entry={
+    _id:editingId===-1?nextId++:editingId,
+    day:document.getElementById('f-day').value,ts,te,
+    title,note:document.getElementById('f-note').value.trim(),
+    loc:document.getElementById('f-loc').value.trim(),
+    staff:staffVal?{team:staffVal}:{},
+    roles:roles.length>0?roles:['all'],
+    blockClass:document.getElementById('f-class').value,
+    key:document.getElementById('f-key').value==='true',
+  };
+  if(editingId===-1){ENTRIES.push(entry);showToast('Event added ✓');}
+  else{const idx=ENTRIES.findIndex(x=>x._id===editingId);if(idx>-1)ENTRIES[idx]=entry;showToast('Event updated ✓');}
+  saveToStorage();closeEditor();currentDay=entry.day;buildDayTabs();render();
+}
+function deleteEntry(){
+  if(editingId===-1)return;
+  if(!confirm('Delete this event?'))return;
+  ENTRIES=ENTRIES.filter(x=>x._id!==editingId);
+  saveToStorage();closeEditor();showToast('Deleted');render();
+}
+
+// ── PERSISTENCE ─────────────────────────────────────────────────
+const LS_KEY='ros_lgsf_entries',LS_ID='ros_lgsf_nextid';
+function saveToStorage(){try{localStorage.setItem(LS_KEY,JSON.stringify(ENTRIES));localStorage.setItem(LS_ID,String(nextId));}catch(e){}}
+function loadFromStorage(){try{const r=localStorage.getItem(LS_KEY),id=localStorage.getItem(LS_ID);if(r){ENTRIES=JSON.parse(r);nextId=id?parseInt(id,10):ENTRIES.length;}}catch(e){}}
+
+// ── EXPORT ──────────────────────────────────────────────────────
+function exportHTML(){
+  const entriesJSON=JSON.stringify(ENTRIES,null,2);
+  const nextIdVal=nextId;
+  const xhr=new XMLHttpRequest();
+  xhr.open('GET',window.location.href,true);
+  xhr.onload=function(){
+    if(xhr.status>=200&&xhr.status<400){
+      let out=xhr.responseText;
+      out=out.replace(/let ENTRIES = \[[\s\S]*?\]\.map\([\s\S]*?\);/,'let ENTRIES = '+entriesJSON+'.map((e,i)=>({...e,_id:e._id!==undefined?e._id:i}));');
+      out=out.replace(/let nextId = \d+;/,'let nextId = '+nextIdVal+';');
+      out=out.replace('loadFromStorage();','// loadFromStorage(); // baked in');
+      _dl(out);
+    } else _fallback(entriesJSON,nextIdVal);
+  };
+  xhr.onerror=()=>_fallback(entriesJSON,nextIdVal);
+  xhr.send();
+}
+function _fallback(ej,nid){
+  let out=document.documentElement.outerHTML;
+  out=out.replace(/<!--EXPORT_PATCH[\s\S]*?EXPORT_PATCH-->/,'');
+  const patch=`<!--EXPORT_PATCH--><script>ENTRIES=${ej}.map((e,i)=>({...e,_id:e._id!==undefined?e._id:i}));nextId=${nid};if(typeof buildDayTabs==='function'){buildDayTabs();buildPills();render();}<\/script><!--EXPORT_PATCH-->`;
+  out=out.replace('</body>',patch+'\n</body>');
+  _dl(out);
+}
+function _dl(html){
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='index.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Exported ✓ — upload index.html to deploy');
+}
+
+// ── TOAST ───────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+
+// ── CONTROLS ────────────────────────────────────────────────────
+function setView(v){
+  currentView=v;
+  const ids={schedule:'main',questions:'q-panel',content:'cp-panel',poc:'poc-panel'};
+  Object.entries(ids).forEach(([k,el])=>{document.getElementById(el).style.display=k===v?'':'none';});
+  document.getElementById('fbar').style.display=v==='schedule'?'':'none';
+  document.getElementById('daytabs').style.display=v==='schedule'?'flex':'none';
+  ['sched','q','cp','poc'].forEach(x=>{
+    const el=document.getElementById('vt-'+x);
+    if(el)el.className='vtab'+(v===(x==='sched'?'schedule':x==='q'?'questions':x==='cp'?'content':'poc')?' on':'');
+  });
+  if(v==='schedule'){activeRoles.clear();buildPills();render();}
+  if(v==='questions')renderQuestions();
+  if(v==='content')renderContentProd();
+  if(v==='poc')renderPOC('');
+}
+
+function buildPills(){
+  const box=document.getElementById('pills');box.innerHTML='';
+  document.getElementById('clrbtn').style.display='none';
+  ['prompt','ucb','lgsf','prod','syneos','social'].forEach(r=>{
+    const m=RM[r],b=document.createElement('button');
+    b.className='pill';b.id='pill-'+r;b.textContent=m.label;
+    b.onclick=()=>toggleRole(r);box.appendChild(b);
+  });
+}
+function toggleRole(r){const el=document.getElementById('pill-'+r);if(activeRoles.has(r)){activeRoles.delete(r);el.className='pill';}else{activeRoles.add(r);el.className='pill '+RM[r].p;}document.getElementById('clrbtn').style.display=activeRoles.size>0?'':'none';render();}
+function clearF(){activeRoles.clear();['prompt','ucb','lgsf','prod','syneos','social'].forEach(r=>{const el=document.getElementById('pill-'+r);if(el)el.className='pill';});document.getElementById('clrbtn').style.display='none';render();}
+
+function buildDayTabs(){
+  const box=document.getElementById('daytabs');box.innerHTML='';
+  DAYS.forEach(d=>{const b=document.createElement('button');b.className='dtab'+(d===currentDay?' on':'');b.textContent=d;b.onclick=()=>{currentDay=d;buildDayTabs();render();};box.appendChild(b);});
+}
+
+// ── INTERVIEW QUESTIONS DATA ────────────────────────────────────
+const PEOPLE=[
+  {id:"dilnaz",name:"Dilnaz Hassan",role:"Associate Medical Director, U.S. Epilepsy & Rare Syndromes, UCB",type:"ucb",phone:"770-970-8591",time:"TBD · Fri Jul 10",crew:"Justine Sanborn, Erin Robinson",profile:null,
+    sets:[
+      {title:"Camp Small Steps — Purpose & Vision",theme:"Camp Small Steps Experiences",open:true,questions:[
+        "What inspired UCB to create Camp Small Steps for families navigating LGS?",
+        "Why was it important for UCB to design an experience that supports the whole family?",
+        "How does Camp Small Steps reflect UCB's broader commitment to elevating the lives of families living with rare epilepsies?",
+        "What do you hope families feel when they walk into a Camp Small Steps experience?",
+        "How does Camp Small Steps help bring UCB's patient-centered mission to life in a tangible way?",
+      ]},
+      {title:"CDKL5 Launch & UCB's Third DEE Indication",theme:"UCB Commitment to Epilepsy & DEE Care",open:false,questions:[
+        "How would you explain CDKL5 to someone unfamiliar with it? What are the core challenges?",
+        "When we think about care for CDKL5, why is it important to look at the full patient experience beyond treatment innovation alone?",
+        "What would expanded access to treatment options mean for families living with CDKL5?",
+        "When you think about the potential impact of new treatment options for CDKL5, what kinds of changes could be most meaningful for families day to day?",
+        "How does the progress UCB is making give you hope for the future of care for children living with CDKL5?",
+        "How does this new DEE indication build on UCB's longstanding commitment to the epilepsy community?",
+      ]},
+      {title:"UCB's Role in Epilepsy & DEE Care",theme:"UCB Commitment to Epilepsy & DEE Care",open:false,questions:[
+        "Epilepsy and DEEs are unpredictable. How does this urgent reality shape UCB's approach to supporting patients and caregivers every day?",
+        "UCB has been a leader in epilepsy for three decades. How is the company working to innovate care through disease-modifying solutions?",
+        "UCB's portfolio offers many treatment options for epilepsy and DEEs. How is UCB shaping a more complete ecosystem of care for conditions like Dravet, LGS, and CDKL5?",
+        "Families living with epilepsy and DEEs often experience emotional strain. How does UCB incorporate these lived realities into its research and strategic priorities?",
+        "What does 'every second matters' mean to you when it comes to epilepsy and DEE care?",
+      ]}
+    ]
+  },
+  {id:"laurie",name:"Laurie Bailey",role:"Patient Partnerships Lead, Rare Epilepsy / Sibling Coordinator, UCB",type:"ucb",phone:"610-368-4867",time:"TBD · Fri Jul 10",crew:"Justine Sanborn, Erin Robinson",profile:null,
+    sets:[
+      {title:"Camp Small Steps — Purpose & Vision",theme:"Camp Small Steps Experiences",open:true,questions:[
+        "What inspired UCB to create Camp Small Steps for families navigating LGS?",
+        "Why was it important for UCB to design an experience that supports the whole family?",
+        "What do you hope families feel when they walk into a Camp Small Steps experience?",
+        "How does this program inspire UCB to continue finding new ways to support families?",
+      ]},
+      {title:"Unique Experiences of Siblings",theme:"Navigating LGS",open:false,note:"Laurie is Sibling Coordinator on site — bring this personal lens to the questions.",questions:[
+        "How would you describe the sibling experience in families impacted by rare epilepsies like LGS?",
+        "Siblings may develop compassion and maturity early in life, but they may also carry stress or anxiety. How can families acknowledge both sides of that experience?",
+        "Why is it important for siblings to have age-appropriate information about their brother's or sister's condition?",
+        "What types of resources or programs do you think are most helpful for siblings of children with LGS?",
+        "What advice would you give to parents who worry they are not giving enough attention to their other children?",
+        "How can families create space for siblings to express difficult emotions?",
+      ]}
+    ]
+  },
+  {id:"melinda",name:"Melinda Mason",role:"U.S. Head of Integrated Solutions, Neuro, UCB",type:"ucb",phone:"404-775-2812",time:"TBD · Fri Jul 10",crew:"Justine Sanborn, Erin Robinson",profile:null,
+    sets:[
+      {title:"Camp Small Steps — Purpose & Vision",theme:"Camp Small Steps Experiences",open:true,questions:[
+        "What inspired UCB to create Camp Small Steps for families navigating LGS?",
+        "Why was it important for UCB to design an experience that supports the whole family?",
+        "How does Camp Small Steps reflect UCB's broader commitment to elevating the lives of families living with rare epilepsies?",
+        "What do you hope families feel when they walk into a Camp Small Steps experience?",
+        "Is there a moment from Camp Small Steps that has stayed with you?",
+        "What have families taught you through this experience?",
+      ]},
+      {title:"CDKL5 & UCB DEE Care",theme:"UCB Commitment to Epilepsy & DEE Care",open:false,questions:[
+        "How would you explain CDKL5 to someone unfamiliar with it?",
+        "What would expanded access to treatment options mean for families living with CDKL5?",
+        "How does the progress UCB is making give you hope for the future of care for children living with CDKL5?",
+        "How does this new DEE indication build on UCB's longstanding commitment to the epilepsy community?",
+      ]}
+    ]
+  },
+  {id:"kathy",name:"Kathy Leavens",role:"Senior Director of Programs, LGS Foundation",type:"lgsf",phone:"352-777-0610",time:"During event · Fri Jul 10",crew:"Erin Robinson, Justine Sanborn",profile:null,
+    sets:[
+      {title:"Camp Small Steps & LGSF Partnership",theme:"Camp Small Steps Experiences",open:true,questions:[
+        "The Camp Small Steps program was designed by UCB with LGSF. What was most important to LGSF in shaping this experience?",
+        "Families living with LGS face significant challenges beyond medical care. How does Camp Small Steps help address some of those challenges?",
+        "What do you hope families take away from this year's event?",
+        "With the addition of Camp Small Steps to the LGSF conference, you're offering a first-of-its-kind experience. What does that mean to LGSF?",
+      ]},
+      {title:"Elevating & Celebrating Milestones",theme:"Navigating LGS",open:false,questions:[
+        "For families navigating LGS, milestones may look different than they do for other families. How do you define a meaningful milestone?",
+        "Why is it important to celebrate small or nontraditional milestones?",
+        "What examples of milestones may be deeply meaningful to families but go unseen by people outside the rare epilepsy community?",
+        "What role can advocacy play in helping families recognize progress, even when it looks different from what they originally expected?",
+        "What message would you share with families who may be struggling to see or celebrate progress right now?",
+      ]}
+    ]
+  },
+  {id:"karen",name:"Karen Utley",role:"President & Co-founder, LGS Foundation / Parent",type:"lgsf",phone:"979-482-6252",time:"During event · Fri Jul 10",crew:"Erin Robinson, Justine Sanborn",profile:"Karen co-founded the LGS Foundation after her own child was diagnosed. Personal story is a powerful anchor for family-centered questions.",
+    sets:[
+      {title:"Navigating LGS — Family Journey",theme:"Navigating LGS",open:true,questions:[
+        "Can you share a little about your family's journey with LGS?",
+        "How has caregiving shaped your family's day-to-day life?",
+        "What does a 'good day' look like for your family?",
+        "What are some of the biggest challenges your family has had to adjust to?",
+        "What has caregiving taught you about your child, your family, or yourself?",
+        "What is something about LGS that you wish more people understood?",
+        "When you think about the future for your child, what are your biggest hopes?",
+      ]},
+      {title:"Elevating & Celebrating Milestones",theme:"Navigating LGS",open:false,questions:[
+        "For families navigating LGS, milestones may look different. How do you define a meaningful milestone?",
+        "Are there milestone moments you've seen in the community that have stayed with you?",
+        "What message would you share with families who may be struggling to see or celebrate progress right now?",
+      ]},
+      {title:"CDKL5 & Community",theme:"Navigating CDKL5",open:false,questions:[
+        "Why are accessible, family-centered experiences like Camp Small Steps important for families navigating CDKL5?",
+        "What would you share with other families about the benefit of bringing the community together for moments like Camp Small Steps?",
+      ]}
+    ]
+  },
+  {id:"caregivers",name:"Caregivers",role:"LGSF Conference families attending Camp Small Steps",type:"caregiver",phone:null,time:"During event · 6:30–9:30 PM · Fri Jul 10",crew:"Erin Robinson, Justine Sanborn",profile:"Families attending the LGSF 10th Annual Conference. Focus on LGS community — parents, siblings, and loved ones. Let caregiver lead. Be conversational.",
+    sets:[
+      {title:"Overall Camp Experience",theme:"Camp Small Steps Experiences",open:true,questions:[
+        "How did it feel to attend an experience designed specifically for families navigating rare epilepsies?",
+        "What did Camp Small Steps make possible for your family that may be difficult in other settings?",
+        "Were there moments when you felt your child or family could relax, participate, or simply enjoy being together?",
+        "What would you share with other families about the benefit of bringing the community together for moments like Camp Small Steps?",
+        "What memory from camp will stay with you most?",
+      ]},
+      {title:"Accessibility, Safety & Inclusion",theme:"Camp Small Steps Experiences",open:false,questions:[
+        "Why is it important to help families connect with others who understand their experience at inclusive events like this?",
+        "What did it mean to have sensory-friendly and accessible activities available for your child and family?",
+        "How did the camp environment help your child participate in ways that felt safe or comfortable?",
+      ]},
+      {title:"Navigating LGS — Family Journey",theme:"Navigating LGS",open:false,questions:[
+        "Can you share a little about your family's journey with LGS?",
+        "How has caregiving shaped your family's day-to-day life?",
+        "What does a 'good day' look like for your family?",
+        "What are some of the biggest challenges your family has had to adjust to?",
+        "What has caregiving taught you about your child, your family, or yourself?",
+        "How do you support your child's independence, development, or participation in daily activities?",
+        "What is something about LGS that you wish more people understood?",
+        "When did you first connect with an advocacy group or rare epilepsy community? What role has community played in your journey?",
+        "When you think about the future for your child, what are your biggest hopes?",
+      ]},
+      {title:"Elevating & Celebrating Milestones",theme:"Navigating LGS",open:false,questions:[
+        "For families navigating LGS, milestones may look different. How do you define a meaningful milestone?",
+        "Why is it important to celebrate small or nontraditional milestones?",
+        "Are there milestone moments that have stayed with you or changed how you think about progress?",
+        "What message would you share with families who may be struggling to see or celebrate progress right now?",
+      ]},
+      {title:"Providing Care for Caregivers",theme:"Navigating LGS",open:false,note:"Sensitive area — let caregiver lead; don't push if they're not open to it.",questions:[
+        "What are some of the biggest day-to-day responsibilities you're managing that others may not see?",
+        "Caregivers often become advocates, care coordinators, planners, and emergency responders. How can this level of responsibility affect your emotional and physical well-being?",
+        "What are some ways that partners, family members, schools, or community organizations have provided meaningful support?",
+        "What message would you share with caregivers who may feel guilty taking time for themselves?",
+      ]}
+    ]
+  },
+  {id:"siblings",name:"Camper Siblings / CITs",role:"Counselors-in-Training attending LGSF Conference",type:"sibling",phone:null,time:"During event · Fri Jul 10",crew:"Erin Robinson, Justine Sanborn",profile:"Keep questions age-appropriate and light. Let siblings opt in. Laurie Bailey (Sibling Coordinator) should be nearby.",
+    sets:[
+      {title:"Camp Experience",theme:"Camp Small Steps Experiences",open:true,note:"Keep it warm and fun — let them talk freely.",questions:[
+        "What was your favorite part of Camp Small Steps?",
+        "Was there a moment at camp that made you smile, laugh, or feel proud?",
+        "How was it engaging with other families like yours at Camp Small Steps?",
+        "What is one memory from camp that you hope your family remembers for a long time?",
+      ]},
+      {title:"Being a Sibling",theme:"Navigating LGS",open:false,note:"Only ask if the sibling seems comfortable and willing. Laurie Bailey should ideally be present.",questions:[
+        "What's it like being the brother or sister of someone living with LGS?",
+        "Do you help your family with the care of your brother or sister? Has that taught you anything about yourself?",
+        "What advice would you give to other kids who have a brother or sister with LGS?",
+        "What's special about your relationship with your brother or sister?",
+        "What's your favorite way to spend time together?",
+        "What's something fun about your brother or sister that people who don't know them might not expect?",
+      ]}
+    ]
+  },
+];
+
+let currentPerson='dilnaz';
+
+function renderQuestions(){
+  document.getElementById('q-nav').innerHTML=PEOPLE.map(p=>`<button class="qptab ${p.type}${p.id===currentPerson?' on':''}" onclick="setPersonTab('${p.id}')">${p.name}</button>`).join('');
+  const p=PEOPLE.find(x=>x.id===currentPerson);if(!p)return;
+  const timeChip=p.time?`<span class="pc-chip chip-time">🕐 ${p.time}</span>`:'';
+  const phoneChip=p.phone&&p.phone!=='TBD'?`<span class="pc-chip chip-phone">📞 ${p.phone}</span>`:'';
+  const crewChip=p.crew?`<span class="pc-chip chip-ucb">🎥 ${p.crew}</span>`:'';
+  const typeChip=`<span class="pc-chip chip-${p.type}">${p.type==='ucb'?'UCB':p.type==='lgsf'?'LGSF':p.type==='caregiver'?'Caregiver':'Sibling / CIT'}</span>`;
+  const profileHtml=p.profile?`<div class="pc-profile"><strong>Profile:</strong> ${p.profile}</div>`:'';
+  const setsHtml=p.sets.map((s,si)=>{
+    const noteHtml=s.note?`<div class="q-note">${s.note}</div>`:'';
+    const qs=s.questions.map((q,qi)=>`<li class="q-item"><span class="q-num">${qi+1}</span><input type="checkbox" class="q-done" id="q-${p.id}-${si}-${qi}"><span class="q-text">${q}</span></li>`).join('');
+    return`<div class="qset${s.open?' open':''}" id="qset-${p.id}-${si}">
+      <div class="qset-head" onclick="toggleQSet('${p.id}',${si})">
+        <div><div class="qset-title">${s.title}</div><div class="qset-theme">${s.theme}</div></div>
+        <span class="qset-chevron">▾</span>
+      </div>
+      <div class="qset-body">${noteHtml}<ul class="q-list">${qs}</ul></div>
+    </div>`;
+  }).join('');
+  document.getElementById('q-content').innerHTML=`<div class="person-card">
+    <div class="pc-head"><div class="pc-name">${p.name}</div><div class="pc-role">${p.role}</div><div class="pc-meta">${typeChip}${timeChip}${crewChip}${phoneChip}</div></div>
+    ${profileHtml}${setsHtml}
+  </div>`;
+  restoreQCheckboxes(p.id);
+  const qc=document.getElementById('q-content');
+  if(!qc._ql){qc.addEventListener('change',e=>{if(e.target.classList.contains('q-done'))saveQCheckboxes(currentPerson);});qc._ql=true;}
+}
+function setPersonTab(id){currentPerson=id;renderQuestions();}
+function toggleQSet(pid,si){const el=document.getElementById(`qset-${pid}-${si}`);if(el)el.classList.toggle('open');}
+function saveQCheckboxes(pid){const st={};document.querySelectorAll(`input.q-done[id^="q-${pid}-"]`).forEach(cb=>{st[cb.id]=cb.checked;});try{localStorage.setItem('ros_lgsf_q_'+pid,JSON.stringify(st));}catch(e){}}
+function restoreQCheckboxes(pid){try{const r=localStorage.getItem('ros_lgsf_q_'+pid);if(!r)return;const st=JSON.parse(r);Object.entries(st).forEach(([id,c])=>{const cb=document.getElementById(id);if(cb)cb.checked=c;});}catch(e){}}
+
+// ── CONTENT PRODUCTION DATA ─────────────────────────────────────
+const CP_SECTIONS={
+  overview:[
+    {title:"Production Overview",sub:"Goals, crew & compliance",open:true,type:"callouts",items:[
+      {icon:"🎯",text:"Goal: Capture a wide range of creative content — interviews with UCB leadership, LGSF advocates, caregivers and siblings for social-first content and internal sizzle reels."},
+      {icon:"📍",text:"Location: Caribe Royale Orlando · 8101 World Center Dr, Orlando FL 32821 · Caribbean 1-3 (CSS activities) · Caribbean 4-5 (dining/social)"},
+      {icon:"🕐",text:"Production date: Friday, July 10, 2026 · 3:00 PM – 9:30 PM ET"},
+      {icon:"🎬",text:"Crew: Mary Wagner (Creative Director) · 413-221-7150 · Justine Sanborn (Senior Art Director) · 763-245-9613 · Erin Robinson (Associate Creative Director)"},
+      {icon:"⚖️",text:"Compliance: Avoid capturing any shots of products in any content to remain compliant. Do not capture branded LEQSELVI or competitor materials."},
+      {icon:"📋",text:"Release: Get name + contact info on video for all interview subjects before filming."},
+      {icon:"🔇",text:"Audio: Conference environments are noisy. Identify quieter areas in advance for clean audio during interviews."},
+    ]},
+    {title:"Filming Specs & Safe Zones",sub:"Social-first 9:16 and 4:5 · Secondary 16:9",open:false,type:"grid",columns:[
+      {title:"Social Interviews & CSS Storytelling",badge:"vert",badgeLabel:"Priority: 9:16 and 4:5",items:[
+        "Destination: Instagram Reels, LinkedIn",
+        "Leave plenty of space above heads and at bottom of screen",
+        "Accommodate platform safe zones and text added in post",
+        "Style: short-form, casual, native, medium/close",
+        "Frame wide to accommodate 16:9 crop in post",
+        "Priority: caregiver clips, community B-roll",
+      ]},
+      {title:"UCB Leadership Interviews",badge:"horiz",badgeLabel:"Secondary: 16:9",items:[
+        "Primary outputs: 9:16 and 4:5 for social",
+        "Frame wide to also accommodate 16:9 usage",
+        "Sizzle reels, newsletters, internal engagement",
+        "Style: documentary, cinematic, confident",
+        "Shoot 4K 30fps to allow for cropping",
+        "Prioritize clean audio — find quieter area",
+      ]}
+    ]}
+  ],
+  broll:[
+    {title:"CSS B-Roll Shot List",sub:"Sizzle reels · Newsletters · Internal · Horizontal 16:9",open:true,type:"shotlist",groups:[
+      {label:"Event & Environment",shots:[
+        "Arrive early — wide shots of venue before families arrive",
+        "Interior wide shot of Caribbean 1-3 and 4-5",
+        "Camp Small Steps welcome signs and landmarks",
+        "Crowd arrival and flow as doors open",
+        "Camp counselors at stations — energy and warmth",
+        "Slow pan across the community gathering",
+      ]},
+      {label:"Activity Stations",shots:[
+        "Families at Lakeside Gone Fishing station",
+        "Lakeside Treasure Dig / Sand Tables — kids exploring",
+        "Arts & Crafts — Nature's Canvas, Campfire Craft, Frames & Trays",
+        "Counselor-in-Training Tables — siblings engaged",
+        "Calm Cove — sensory relief area",
+        "Felt Forest — new 2026 activity",
+        "Music Table — kids with instruments",
+        "Photo Booth — energy and laughter",
+      ]},
+      {label:"Community Moments",shots:[
+        "Caregivers, campers and siblings interacting at stations",
+        "Candid caregiver-to-caregiver conversations",
+        "Hugs, handshakes, community moments",
+        "Applause and audience response during sing-along",
+        "Kevin Riddagh (Camp Director) leading sing-along",
+        "Jon Cabrera (Musician) performing",
+        "Visual proof of event scale — wide shots",
+      ]}
+    ]}
+  ],
+  social:[
+    {title:"Video: This or That — Camp Edition (LGSF)",sub:"Social Trend · 9:16 · CSS Storytelling",open:true,type:"concept",note:"Using the trending 'This or That' format as a hook, caregivers and counselors-in-training choose their favorite camp activities. Transitions to deeper impact with caregivers sharing what Camp Small Steps means to their family. CTA: ShineForwardWithLGS.com",questions:[
+      "Sand station or Treasure Dig?",
+      "Shells or gems?",
+      "Music station or Arts & Crafts?",
+      "Nature Collage or Decorated Photo Frame?",
+      "What did it mean to have sensory-friendly and accessible activities available for your child and family?",
+      "How was it meeting other families like yours at Camp Small Steps?",
+    ]},
+    {title:"Video: Pass the S'mores (LGSF)",sub:"Evergreen Trend · Milestone Theme",open:false,type:"concept",note:"Similar to 'pass-the-mic' social trends — showcase celebrating milestones by passing a stuffed s'more around the CSS campfire. Becky or a UCB camp counselor sets up the topic before passing to advocacy leaders, caregivers, and siblings.",questions:[
+      "For families living with rare epilepsies like LGS, milestones can look different. What's a milestone your family has celebrated recently?",
+      "Why does celebrating milestones — however small — give families strength to keep moving forward?",
+      "What's a milestone moment at Camp Small Steps today that you'll always remember?",
+    ]},
+    {title:"Video: Welcome to Camp! (LGSF)",sub:"Compilation-style · Sibling Support Theme",open:false,type:"concept",note:"Welcome the LGS community to Camp Small Steps with a compilation-style video. Introduce viewers to LGS siblings/CITs who speak to this unique experience.",questions:[
+      "What it's like being the brother or sister of someone living with LGS?",
+      "What's special about your relationship with your brother or sister? What's your favorite way to spend time together?",
+      "What would you want other kids with a sibling living with LGS to know?",
+    ]},
+    {title:"Carousel: Coloring Book (LGSF)",sub:"Caring for Caregivers Theme",open:false,type:"concept",note:"Highlight caregivers of people living with LGS as they carry complex emotional, practical, and daily responsibilities. Use coloring book graphics with each frame gradually filling in with color to reflect the support caregivers help create — and deserve.",questions:[
+      "Can you share a moment when another caregiver, advocate, or community member gave you advice or support that made a difference?",
+      "How has caregiving shaped your family's day-to-day life?",
+      "What barriers often prevent caregivers from prioritizing their own well-being?",
+      "What message would you share with caregivers who may feel guilty taking time for themselves?",
+      "What are some of the biggest day-to-day responsibilities caregivers are managing that others may not see?",
+    ]},
+  ],
+};
+
+let cpActiveTab='overview';
+
+function renderContentProd(){
+  const sections=CP_SECTIONS[cpActiveTab]||[];
+  const tabs=[
+    {id:'overview', label:'📋 Overview'},
+    {id:'broll',    label:'🎥 B-Roll Shot List'},
+    {id:'social',   label:'📱 Social Concepts'},
+  ];
+  let html=`<div class="cp-header"><h1>Camp Small Steps LGSF — Content Production Guide</h1><p>Caribe Royale Orlando · 8101 World Center Dr, Orlando FL 32821 · Friday July 10, 2026 · 3:00–9:30 PM ET</p></div>
+  <div class="cp-tabs">${tabs.map(t=>`<button class="cp-tab${cpActiveTab===t.id?' on':''}" onclick="setCpTab('${t.id}')">${t.label}</button>`).join('')}</div>`;
+
+  sections.forEach((sec,si)=>{
+    let body='';
+    if(sec.type==='callouts'){
+      body=sec.items.map(i=>`<div class="cp-callout">${i.icon} ${i.text}</div>`).join('');
+    } else if(sec.type==='grid'){
+      body=`<div class="cp-grid">${sec.columns.map(col=>`<div class="cp-card"><span class="cp-badge ${col.badge}">${col.badgeLabel}</span><div class="cp-card-title">${col.title}</div><div class="cp-card-body">${col.items.map(i=>'• '+i).join('<br>')}</div></div>`).join('')}</div>`;
+    } else if(sec.type==='shotlist'){
+      let idx=0;
+      body=sec.groups.map(g=>`<div style="margin-bottom:14px"><div class="subsec-label">${g.label}</div><ul class="cp-shot-list">${g.shots.map(s=>`<li class="cp-shot"><input type="checkbox" class="cp-shot-done" id="cps-${si}-${idx++}"><span style="font-size:13px;color:var(--text);line-height:1.4">🎬 ${s}</span></li>`).join('')}</ul></div>`).join('');
+    } else if(sec.type==='concept'){
+      const noteHtml=sec.note?`<div class="cp-callout">${sec.note}</div>`:'';
+      body=noteHtml+`<div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin:10px 0 6px">Example prompts / questions</div><ul class="cp-q-list">${sec.questions.map((q,qi)=>`<li class="cp-q-item"><span class="cp-q-num">${qi+1}</span><input type="checkbox" class="cp-q-done" id="cpq-${si}-${qi}"><span class="cp-q-text">${q}</span></li>`).join('')}</ul>`;
+    }
+    html+=`<div class="cp-section${sec.open?' open':''}" id="cp-sec-${si}">
+      <div class="cp-sec-head" onclick="toggleCpSec(${si})">
+        <div><div class="cp-sec-title">${sec.title}</div><div class="cp-sec-sub">${sec.sub}</div></div>
+        <span class="cp-sec-chevron">▾</span>
+      </div>
+      <div class="cp-sec-body">${body}</div>
+    </div>`;
+  });
+
+  document.getElementById('cp-content').innerHTML=html;
+  restoreCpCheckboxes();
+  const cp=document.getElementById('cp-content');
+  if(!cp._ql){cp.addEventListener('change',e=>{if(e.target.classList.contains('cp-q-done')||e.target.classList.contains('cp-shot-done'))saveCpCheckboxes();});cp._ql=true;}
+}
+function setCpTab(t){cpActiveTab=t;renderContentProd();}
+function toggleCpSec(si){const el=document.getElementById('cp-sec-'+si);if(el)el.classList.toggle('open');}
+function saveCpCheckboxes(){const st={};document.querySelectorAll('.cp-q-done,.cp-shot-done').forEach(cb=>{if(cb.id)st[cb.id]=cb.checked;});try{localStorage.setItem('ros_lgsf_cp_'+cpActiveTab,JSON.stringify(st));}catch(e){}}
+function restoreCpCheckboxes(){try{const r=localStorage.getItem('ros_lgsf_cp_'+cpActiveTab);if(!r)return;const st=JSON.parse(r);Object.entries(st).forEach(([id,c])=>{const cb=document.getElementById(id);if(cb)cb.checked=c;});}catch(e){}}
+
+// ── POC DATA ────────────────────────────────────────────────────
+const POC_GROUPS=[
+  {label:"/prompt",color:"#4B3080",bg:"#EDE9FF",contacts:[
+    {name:"Mary Wagner",       title:"Creative Director, /prompt — LGSF Onsite Lead",phone:"413-221-7150"},
+    {name:"Justine Sanborn",   title:"Senior Art Director, /prompt",                  phone:"763-245-9613"},
+    {name:"Erin Robinson",     title:"Associate Creative Director, /prompt",           phone:"TBD"},
+  ]},
+  {label:"UCB",color:"#1A6FC4",bg:"#E8F1FC",contacts:[
+    {name:"Becky Malone",      title:"Communications Lead — Floating Support",                              phone:"919-605-9600"},
+    {name:"Laurie Bailey",     title:"Patient Partnerships Lead, Rare Epilepsy / Sibling Coordinator",     phone:"610-368-4867"},
+    {name:"Dilnaz Hassan",     title:"Associate Medical Director, U.S. Epilepsy & Rare Syndromes",         phone:"770-970-8591"},
+    {name:"Melinda Mason",     title:"U.S. Head of Integrated Solutions, Neuro",                           phone:"404-775-2812"},
+    {name:"Pam Eads",          title:"Sr. Medical Outcomes Liaison, U.S. Epilepsy & Rare Syndromes",      phone:"317-313-5061"},
+    {name:"Helen Tarleton",    title:"Director, Employee & Community Engagement, UCB",                     phone:"404-782-9713"},
+    {name:"Bipan Singh",       title:"Head of Marketing, Rare Syndromes",                                  phone:"510-852-5254"},
+    {name:"Lara Falcon",       title:"U.S. Patient Advocacy Lead",                                         phone:"410-919-3766"},
+    {name:"Eleni Haralabidis", title:"Marketing Communications Associate, U.S. Epilepsy & Rare Syndromes", phone:"770-670-9056"},
+  ]},
+  {label:"LGSF",color:"#1D9E75",bg:"#E1F5EE",contacts:[
+    {name:"Kathy Leavens",  title:"Senior Director of Programs, LGS Foundation",  phone:"352-777-0610"},
+    {name:"Karen Utley",    title:"President & Co-founder, LGS Foundation / Parent",phone:"979-482-6252"},
+    {name:"Tracy Dixon-Salazar",title:"President & CEO, LGS Foundation",           phone:"TBD"},
+  ]},
+  {label:"CDKL5 Advocacy",color:"#8F3570",bg:"#FCF0F7",contacts:[
+    {name:"Amber Mathas",   title:"Chief Operating Officer, Int'l Foundation for CDKL5 Research",phone:"TBD"},
+    {name:"Fred Roedl",     title:"Board Chair, Int'l Foundation for CDKL5 Research",             phone:"TBD"},
+  ]},
+  {label:"Production — Blackhouse",color:"#B8700F",bg:"#FEF3E2",contacts:[
+    {name:"Kevin Riddagh",  title:"Camp Director / Program Facilitator",  phone:"TBD"},
+    {name:"Jon Cabrera",    title:"Camp Musician",                         phone:"TBD"},
+  ]},
+  {label:"Venue — Caribe Royale Orlando",color:"#7B2D8B",bg:"#F3E8F7",contacts:[
+    {name:"Venue Contact",  title:"Caribe Royale Orlando · 8101 World Center Dr, Orlando FL 32821 · Event: Caribbean 1-3 & 4-5",phone:"TBD"},
+  ]},
+];
+
+function renderPOC(filter){
+  const q=(filter||'').toLowerCase().trim();
+  let html=`<div class="poc-search-bar"><input class="poc-search" id="poc-search" placeholder="Search by name, role, or team..." oninput="renderPOC(this.value)" value="${(filter||'').replace(/"/g,'&quot;')}"></div>`;
+  let any=false;
+  POC_GROUPS.forEach(g=>{
+    const filtered=g.contacts.filter(c=>!q||c.name.toLowerCase().includes(q)||c.title.toLowerCase().includes(q)||g.label.toLowerCase().includes(q));
+    if(!filtered.length)return;any=true;
+    const cards=filtered.map(c=>{
+      const ph=(c.phone&&c.phone!=='TBD')?`<div class="poc-phone"><span class="poc-role-dot" style="background:${g.color}"></span><a href="tel:${c.phone.replace(/[^0-9]/g,'')}">${c.phone}</a></div>`:`<div class="poc-phone"><span class="poc-role-dot" style="background:#ccc"></span><span class="poc-phone-none">No number on file</span></div>`;
+      return`<div class="poc-card"><div class="poc-card-name">${c.name}</div><div class="poc-card-title">${c.title}</div><div class="poc-card-chips"><span class="poc-chip" style="background:${g.bg};color:${g.color}">${g.label}</span></div>${ph}</div>`;
+    }).join('');
+    html+=`<div class="poc-group"><div class="poc-group-head"><span class="poc-role-dot" style="background:${g.color};width:10px;height:10px;border-radius:50%"></span><span class="poc-group-label">${g.label}</span><span class="poc-group-rule"></span><span style="font-size:11px;color:var(--muted)">${filtered.length} contact${filtered.length!==1?'s':''}</span></div><div class="poc-grid">${cards}</div></div>`;
+  });
+  if(!any)html+=`<div class="no-poc-results">No contacts match "${filter}".</div>`;
+  document.getElementById('poc-content').innerHTML=html;
+}
+
+// ── INIT ────────────────────────────────────────────────────────
+loadFromStorage();
+buildDayTabs();
+buildPills();
+render();
+</script>
+</body>
+</html>
